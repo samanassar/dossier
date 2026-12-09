@@ -1,0 +1,414 @@
+/* =====================================================
+   S.H.I.E.L.D. ARCHIVES  |  style.css
+   Edit the values in :root first. Everything uses them.
+   ===================================================== */
+
+:root {
+  /* ---- COLORS ---- */
+  --bg:        #04070f;   /* page background (near black) */
+  --navy:      #0a1428;   /* panels and cards */
+  --navy-2:    #10224a;   /* lighter navy for gradients */
+  --line:      #1b2a4a;   /* thin borders */
+  --text:      #eaf0ff;   /* main text */
+  --muted:     #9fb0d3;   /* softer text */
+  --blue:      #3fa9ff;   /* the electric-blue accent */
+
+  /* ---- FONTS ---- */
+  --font-head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+
+  /* ---- SIZES ---- */
+  --page:   1180px;       /* max content width */
+  --radius: 4px;          /* card corners (small = sharper) */
+  --gap:    24px;         /* space between cards */
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1;
+}
+
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 48px;
+  background: rgba(4, 7, 15, 0.78);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+}
+
+.links { display: flex; gap: 48px; }
+
+.links a {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.links a:hover { color: var(--blue); }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-head);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 48px 100px;
+  /* layers: dark fade, blue light, your image, fallback gradient */
+  background:
+    linear-gradient(to top, var(--bg) 0%, transparent 45%),
+    linear-gradient(90deg, rgba(4,7,15,0.92) 0%, rgba(4,7,15,0.35) 70%),
+    radial-gradient(ellipse at 78% 38%, rgba(63,169,255,0.28), transparent 55%),
+    var(--img),
+    linear-gradient(160deg, var(--navy-2), var(--bg));
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-inner {
+  max-width: var(--page);
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  animation: rise 1.2s ease-out both;
+}
+
+.hero h1 {
+  font-weight: 700;
+  font-size: clamp(60px, 11vw, 150px);
+  letter-spacing: 0.04em;
+  line-height: 0.92;
+}
+
+.subtitle {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.intro {
+  max-width: 34em;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.cta {
+  margin-top: 12px;
+  padding: 16px 36px;
+  border: 1px solid var(--blue);
+  color: var(--text);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+.cta:hover { background: var(--blue); color: var(--bg); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 120px 48px 40px;
+}
+
+.head { margin-bottom: 48px; }
+.head.sub { margin-top: 120px; }
+
+.kicker {
+  font-family: var(--font-head);
+  font-size: 14px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+
+.head h2 {
+  font-weight: 600;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: 0.06em;
+}
+
+.grid { display: grid; gap: var(--gap); }
+.cards   { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.villains { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+/* ---------- Character cards ---------- */
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform 0.5s ease, border-color 0.5s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--blue);
+}
+
+/* The image area: all cards share this size. Change 3 / 4 for taller or wider. */
+.photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background:
+    linear-gradient(to top, rgba(4,7,15,0.96) 0%, rgba(4,7,15,0.15) 60%),
+    var(--img),
+    linear-gradient(160deg, var(--navy-2), var(--bg));
+  background-size: cover;
+  background-position: center top;
+  transition: transform 0.8s ease;
+}
+.card:hover .photo { transform: scale(1.05); }
+
+/* Faint number shown behind when no image has been added yet */
+.photo::before {
+  content: attr(data-no);
+  position: absolute;
+  top: 20px; left: 24px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 48px;
+  color: rgba(63,169,255,0.25);
+}
+
+.villain .photo { aspect-ratio: 4 / 5; }
+
+.info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info h3 {
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: 0.06em;
+}
+
+.real {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.class {
+  font-family: var(--font-head);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+/* The description only appears on hover (always visible on touch screens) */
+.desc {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 15px;
+  color: var(--muted);
+  transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease;
+}
+.card:hover .desc,
+.card:focus-within .desc { max-height: 6em; opacity: 1; margin-top: 8px; }
+
+@media (hover: none) {
+  .desc { max-height: none; opacity: 1; margin-top: 8px; }
+}
+
+/* ---------- Archives ---------- */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.panel {
+  background: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 40px;
+}
+
+.panel.wide { grid-column: 1 / -1; }
+
+.panel-title {
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: 0.12em;
+  margin-bottom: 32px;
+  color: var(--blue);
+}
+
+.tag {
+  font-family: var(--font-head);
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.entries {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+.entries li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; }
+.entries h4 { font-weight: 600; font-size: 22px; letter-spacing: 0.08em; margin-bottom: 8px; }
+.entries p, .files p { color: var(--muted); font-size: 16px; }
+
+/* Artifact tiles with image */
+.artifact {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+  background:
+    linear-gradient(to top, rgba(4,7,15,0.96) 5%, rgba(4,7,15,0.2) 80%),
+    radial-gradient(circle at 70% 30%, rgba(63,169,255,0.25), transparent 60%),
+    var(--img),
+    linear-gradient(160deg, var(--navy-2), var(--bg));
+  background-size: cover;
+  background-position: center;
+  transition: border-color 0.5s;
+}
+.artifact:hover { border-color: var(--blue); }
+
+.artifact-text { display: flex; flex-direction: column; gap: 10px; max-width: 28em; }
+.artifact h3 { font-weight: 600; font-size: 34px; letter-spacing: 0.06em; }
+.artifact p { color: var(--muted); }
+
+/* Classified files */
+.files {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.files li { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 20px; }
+.files h4 { font-weight: 600; font-size: 22px; letter-spacing: 0.08em; }
+.file-id { font-family: var(--font-head); font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--blue); }
+
+/* Black bar that reveals the text on hover */
+.redact {
+  background: #000;
+  color: #000;
+  padding: 0 6px;
+  transition: color 0.4s;
+}
+.redact:hover { color: var(--text); }
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 120px;
+  padding: 40px 48px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.brand-small { font-family: var(--font-head); letter-spacing: 0.22em; text-transform: uppercase; color: var(--text); }
+.warn { font-family: var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 900px) {
+  .nav { padding: 16px 24px; }
+  .links { gap: 24px; }
+  .status { display: none; }
+  .hero, .section, .footer { padding-left: 24px; padding-right: 24px; }
+  .archive-grid { grid-template-columns: 1fr; }
+  .entries, .files { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .brand { font-size: 18px; letter-spacing: 0.14em; }
+  .links { gap: 16px; }
+  .panel { padding: 28px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
