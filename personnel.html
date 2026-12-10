@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S.H.I.E.L.D. Archives</title>
+  <title>Personnel | S.H.I.E.L.D. Archives</title>
   <meta name="description" content="Strategic Intelligence Database. Personnel, threat index and classified archives.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,47 +11,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-
-<a class="to-top" href="#home">Top</a>
 <body>
 
-<!--
-  HOW TO EDIT
-  1. IMAGES: put your pictures in the "images" folder, then change the file name
-     inside  style="--img:url('images/xxx.jpg')"  on any card.
-     If a file is missing, the card shows a dark gradient instead.
-  2. TEXT: change names and descriptions directly between the tags.
-  3. ADD / REMOVE: copy a whole <article> block, paste it, edit it.
-  4. COLORS and SIZES: see the top of style.css.
--->
+<a class="to-top" href="#">Top</a>
 
-<!-- ================= NAVIGATION ================= -->
 <header class="nav">
-  <a class="brand" href="#home">S.H.I.E.L.D.</a>
+  <a class="brand" href="index.html">S.H.I.E.L.D.</a>
   <nav class="links" aria-label="Main">
-    <a href="#home">Home</a>
-    <a href="#personnel">Personnel</a>
-    <a href="#archives">Archives</a>
+    <a href="index.html">Home</a>
+    <a href="personnel.html" aria-current="page">Personnel</a>
+    <a href="archives.html">Archives</a>
   </nav>
   <span class="status"><i class="dot" aria-hidden="true"></i>Access Granted</span>
 </header>
 
 <main>
-
-<!-- ================= HERO =================
-     Background image: change the file name in --img below. -->
-<section id="home" class="hero" style="--img:url('images/hero.jpg')">
-  <div class="hero-inner">
-    <h1>S.H.I.E.L.D.<br>Archives</h1>
-    <p class="subtitle">Strategic Intelligence Database</p>
-    <p class="intro">Behind every victory is a file no one was meant to read. Step inside the classified archive documenting the Avengers, Earth's greatest heroes, and its darkest threats.</p>
-
-    <div class="buttons">
-      <a class="cta" href="#archives">Open the Dossier</a>
-      <a class="cta" href="#personnel">Meet the Personnel</a>
-    </div>
-  </div>
-</section>
 
 <!-- ================= PERSONNEL ================= -->
 <section id="personnel" class="section">
@@ -133,7 +107,7 @@
   <div class="grid villains">
 
     <article class="card villain">
-      <div class="photo" data-no="A" style="--img:url('images/thanos.jpg')"></div>
+      <div class="photo" data-no="I" style="--img:url('images/thanos.jpg')"></div>
       <div class="info">
         <h3>Thanos</h3>
         <p class="class">Threat: Cosmic &middot; Extinction Class</p>
@@ -141,7 +115,7 @@
     </article>
 
     <article class="card villain">
-      <div class="photo" data-no="B" style="--img:url('images/loki.jpg')"></div>
+      <div class="photo" data-no="II" style="--img:url('images/loki.jpg')"></div>
       <div class="info">
         <h3>Loki</h3>
         <p class="class">Threat: Global &middot; Deception</p>
@@ -149,7 +123,7 @@
     </article>
 
     <article class="card villain">
-      <div class="photo" data-no="C" style="--img:url('images/ultron.jpg')"></div>
+      <div class="photo" data-no="III" style="--img:url('images/ultron.jpg')"></div>
       <div class="info">
         <h3>Ultron</h3>
         <p class="class">Threat: Global &middot; Rogue AI</p>
@@ -157,61 +131,11 @@
     </article>
 
     <article class="card villain">
-      <div class="photo" data-no="D" style="--img:url('images/green-goblin.jpg')"></div>
+      <div class="photo" data-no="IV" style="--img:url('images/green-goblin.jpg')"></div>
       <div class="info">
         <h3>Green Goblin</h3>
         <p class="class">Threat: Regional &middot; Unstable Enhanced</p>
       </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- ================= ARCHIVES ================= -->
-<section id="archives" class="section">
-  <div class="head">
-    <p class="kicker">Section 02</p>
-    <h2>Archives</h2>
-  </div>
-
-  <div class="archive-grid">
-
-    <!-- Missions and events -->
-    <article class="panel wide">
-      <h3 class="panel-title">Operations &amp; Events</h3>
-      <ul class="entries">
-        <li><span class="tag">2012</span><div><h4>Battle of New York</h4><p>A Chitauri invasion through a portal above Manhattan brings the first Avengers together.</p></div></li>
-        <li><span class="tag">2015</span><div><h4>Sokovia Incident</h4><p>Ultron's attempt to end humanity leaves an entire city airborne.</p></div></li>
-        <li><span class="tag">2018</span><div><h4>The Snap</h4><p>Half of all life vanishes in an instant. Cause: the Infinity Gauntlet.</p></div></li>
-        <li><span class="tag">2023</span><div><h4>Battle of Earth</h4><p>The final stand to reverse the Snap and stop Thanos for good.</p></div></li>
-      </ul>
-    </article>
-
-    <!-- Artifacts: change the image file in --img -->
-    <article class="panel artifact" style="--img:url('images/infinity-stones.jpg')">
-      <div class="artifact-text">
-        <p class="tag">Artifact</p>
-        <h3>The Infinity Stones</h3>
-        <p>Six gems tied to Space, Mind, Reality, Power, Time and Soul. Together they command all existence.</p>
-      </div>
-    </article>
-
-    <article class="panel artifact" style="--img:url('images/tesseract.jpg')">
-      <div class="artifact-text">
-        <p class="tag">Artifact</p>
-        <h3>The Tesseract</h3>
-        <p>a Cosmic artifact containing the Space Stone, and a Limitless source of Energy.</p>
-      </div>
-    </article>
-
-    <!-- Classified files -->
-    <article class="panel wide">
-      <h3 class="panel-title">Classified Files</h3>
-      <ul class="files">
-        <li><span class="file-id">File 0117</span><h4>Avengers Initiative</h4><p>Origin and selection of Earth's mightiest team. <span class="redact">Further details restricted.</span></p></li>
-        <li><span class="file-id">File 0258</span><h4>Super-Soldier Program</h4><p>Wartime experiment that created the first enhanced soldier. <span class="redact">Formula redacted.</span></p></li>
-        <li><span class="file-id">File 0301</span><h4>Project Insight</h4><p>Orbital surveillance plan that nearly gave a hidden enemy global reach. <span class="redact">Status: dismantled.</span></p></li>
-      </ul>
     </article>
 
   </div>
@@ -222,7 +146,7 @@
 <!-- ================= FOOTER ================= -->
 <footer class="footer">
   <span class="brand-small">S.H.I.E.L.D. Archives</span>
-  <span class="warn">Access Granted upon Authorization.</span>
+  <span class="warn">Avengers Initiative Personnel</span>.</span>
   <span class="copy">&copy; 2026 S.H.I.E.L.D. Archives. A fan-made concept.</span>
 </footer>
 

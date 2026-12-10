@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archives | S.H.I.E.L.D. Archives</title>
+  <meta name="description" content="Strategic Intelligence Database. Personnel, threat index and classified archives.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="to-top" href="#">Top</a>
+
+<header class="nav">
+  <a class="brand" href="index.html">S.H.I.E.L.D.</a>
+  <nav class="links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="personnel.html">Personnel</a>
+    <a href="archives.html" aria-current="page">Archives</a>
+  </nav>
+  <span class="status"><i class="dot" aria-hidden="true"></i>Access Granted</span>
+</header>
+
+<main>
+
+<!-- ================= ARCHIVES ================= -->
+<section id="archives" class="section">
+  <div class="head">
+    <p class="kicker">Section 02</p>
+    <h2>Archives</h2>
+  </div>
+
+  <div class="archive-grid">
+
+    <!-- Missions and events -->
+    <article class="panel wide">
+      <h3 class="panel-title">Operations &amp; Events</h3>
+      <ul class="entries">
+        <li><span class="tag">2012</span><div><h4>Battle of New York</h4><p>A Chitauri invasion through a portal above Manhattan brings the first Avengers together.</p></div></li>
+        <li><span class="tag">2015</span><div><h4>Sokovia Incident</h4><p>Ultron's attempt to end humanity leaves an entire city airborne.</p></div></li>
+        <li><span class="tag">2018</span><div><h4>The Snap</h4><p>Half of all life vanishes in an instant. Cause: the Infinity Gauntlet.</p></div></li>
+        <li><span class="tag">2023</span><div><h4>Battle of Earth</h4><p>The final stand to reverse the Snap and stop Thanos for good.</p></div></li>
+      </ul>
+    </article>
+
+    <!-- Artifacts: change the image file in --img -->
+    <article class="panel artifact" style="--img:url('images/infinity-stones.jpg')">
+      <div class="artifact-text">
+        <p class="tag">Artifact</p>
+        <h3>The Infinity Stones</h3>
+        <p>Six gems tied to Space, Mind, Reality, Power, Time and Soul. Together they command all existence.</p>
+      </div>
+    </article>
+
+    <article class="panel artifact" style="--img:url('images/tesseract.jpg')">
+      <div class="artifact-text">
+        <p class="tag">Artifact</p>
+        <h3>The Tesseract</h3>
+        <p>A Cosmic artifact that contains the Space Stone, and a Limitless source of Energy.</p>
+      </div>
+    </article>
+
+    <!-- Classified files -->
+    <article class="panel wide">
+      <h3 class="panel-title">Classified Files</h3>
+      <ul class="files">
+        <li><span class="file-id">File 0117</span><h4>Avengers Initiative</h4><p>Origin and selection of Earth's mightiest team. <span class="redact">Further details restricted.</span></p></li>
+        <li><span class="file-id">File 0258</span><h4>Super-Soldier Program</h4><p>Wartime experiment that created the first enhanced soldier. <span class="redact">Formula redacted.</span></p></li>
+        <li><span class="file-id">File 0301</span><h4>Project Insight</h4><p>Orbital surveillance plan that nearly gave a hidden enemy global reach. <span class="redact">Status: dismantled.</span></p></li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <span class="brand-small">S.H.I.E.L.D. Archives</span>
+  <span class="warn">Classified authorized access only.</span>
+  <span class="copy">&copy; 2026 S.H.I.E.L.D. Archives. A fan-made concept.</span>
+</footer>
+
+</body>
+</html>

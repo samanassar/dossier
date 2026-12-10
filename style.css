@@ -418,3 +418,6 @@ a { color: inherit; }
 
 ::selection {background: var(--blue); color: var(--bg);}
 html{ scrollbar-color: var(--blue) var(--bg); scrollbar-width: thin;}
+
+.cta{ border-radius: 999px;}
+.cta{border-radius: 12px;}
