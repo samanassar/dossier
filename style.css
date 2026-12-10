@@ -117,7 +117,7 @@ a { color: inherit; }
   /* layers: dark fade, blue light, your image, fallback gradient */
   background:
     linear-gradient(to top, var(--bg) 0%, transparent 45%),
-    linear-gradient(90deg, rgba(4,7,15,0.92) 0%, rgba(4,7,15,0.35) 70%),
+    linear-gradient(90deg, rgba(4,7,15,0.6) 0%, rgba(4,7,15,0.35) 70%),
     radial-gradient(ellipse at 78% 38%, rgba(63,169,255,0.28), transparent 55%),
     var(--img),
     linear-gradient(160deg, var(--navy-2), var(--bg));
