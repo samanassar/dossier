@@ -8,18 +8,18 @@
   --bg:        #04070f;   /* page background (near black) */
   --navy:      #0a1428;   /* panels and cards */
   --navy-2:    #10224a;   /* lighter navy for gradients */
-  --line:      #1b2a4a;   /* thin borders */
+  --line:      #293858;   /* thin borders */
   --text:      #eaf0ff;   /* main text */
   --muted:     #9fb0d3;   /* softer text */
-  --blue:      #3fa9ff;   /* the electric-blue accent */
+  --blue:      #3793df;   /* the electric-blue accent */
 
   /* ---- FONTS ---- */
-  --font-head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-head: 'Oswald', 'Arial Narrow', sans-serif;
   --font-body: 'Barlow', system-ui, sans-serif;
 
   /* ---- SIZES ---- */
   --page:   1180px;       /* max content width */
-  --radius: 4px;          /* card corners (small = sharper) */
+  --radius: 25px;          /* card corners (small = sharper) */
   --gap:    24px;         /* space between cards */
 }
 
@@ -138,7 +138,7 @@ a { color: inherit; }
 
 .hero h1 {
   font-weight: 700;
-  font-size: clamp(60px, 11vw, 150px);
+  font-size: clamp(60px, 11vw, 110px);
   letter-spacing: 0.04em;
   line-height: 0.92;
 }
@@ -174,7 +174,7 @@ a { color: inherit; }
 .cta:hover { background: var(--blue); color: var(--bg); }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(28px); }
+  from { opacity: 0; transform: translateY(27px); }
   to   { opacity: 1; transform: none; }
 }
 
@@ -217,7 +217,7 @@ a { color: inherit; }
   transition: transform 0.5s ease, border-color 0.5s ease;
 }
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-14px);
   border-color: var(--blue);
 }
 
@@ -233,7 +233,7 @@ a { color: inherit; }
   background-position: center top;
   transition: transform 0.8s ease;
 }
-.card:hover .photo { transform: scale(1.05); }
+.card:hover .photo { transform: scale(1.13); }
 
 /* Faint number shown behind when no image has been added yet */
 .photo::before {
@@ -412,3 +412,9 @@ a { color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+.buttons { display: flex; flex-wrap: wrap; gap:16px; }
+
+.to-top { position: fixed; right: 24px; bottom: 24px; padding: 12px 18px; border: 1px solid var(--blue); background: var(--bg); text-decoration: none; }
+
+::selection {background: var(--blue); color: var(--bg);}
+html{ scrollbar-color: var(--blue) var(--bg); scrollbar-width: thin;}
